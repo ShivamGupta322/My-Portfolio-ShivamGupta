@@ -1223,21 +1223,561 @@ textarea.input {
 
 
 
-header.scrolled nav ul {
-  flex-direction: column;
-  position: fixed;
-  left: 0;
-  top: 0;
-  background: white;
-  padding: 10px;
-  width: 200px;
-  height: 100vh;
-}
+
+
 #contact{
   height: 100vh;
 }
 
 
+/* ============================================
+   HAMBURGER MENU STYLES
+   ============================================ */
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 100001;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.hamburger span {
+  display: block;
+  width: 26px;
+  height: 3px;
+  background-color: #fff;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/* Hamburger active (X shape) */
+.hamburger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -6px);
+}
+
+/* Mobile nav overlay */
+nav ul.nav-active {
+  display: flex !important;
+  flex-direction: column !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100vh !important;
+  background: rgba(0, 0, 0, 0.92) !important;
+  backdrop-filter: blur(15px) !important;
+  -webkit-backdrop-filter: blur(15px) !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 30px !important;
+  z-index: 100000 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  animation: fadeInMenu 0.3s ease forwards;
+}
+
+@keyframes fadeInMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+nav ul.nav-active li {
+  display: block !important;
+  margin: 0 !important;
+}
+
+nav ul.nav-active li a {
+  font-size: 22px !important;
+  color: #fff !important;
+  letter-spacing: 2px;
+}
+
+/* ============================================
+   TABLET BREAKPOINT (max-width: 1024px)
+   ============================================ */
+@media (max-width: 1024px) {
+  /* --- Navigation --- */
+  .hamburger {
+    display: flex;
+  }
+
+  nav ul {
+    display: none;
+  }
+
+  nav {
+    justify-content: space-between;
+    padding: 0 20px;
+  }
+
+  /* --- Home Section --- */
+  .typing {
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+  }
+
+  #animation {
+    margin-left: 0;
+    justify-content: center;
+  }
+
+  #shivam-img {
+    margin-left: 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  #profile-pic {
+    width: 300px;
+    height: auto;
+    margin-top: 10vh;
+  }
+
+  #home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #move {
+    font-size: 14px;
+  }
+
+  /* --- About Section --- */
+  #left-about h3 {
+    font-size: 3vw;
+  }
+
+  #left-about h1 {
+    font-size: 16px;
+    padding: 0 30px;
+  }
+
+  /* --- Skills Section --- */
+  .main-section h2 {
+    font-size: 18px;
+    padding: 10px 20px;
+  }
+
+  .skills {
+    padding: 0 20px;
+    margin-top: 5vh;
+  }
+
+  #skills h1 {
+    font-size: 36px;
+  }
+
+  /* --- Projects Section --- */
+  #project-main {
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  #left-container {
+    width: 90vw;
+    margin-left: 0;
+  }
+
+  .project-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #right-project {
+    display: none;
+  }
+
+  .project-card {
+    height: auto;
+    min-height: 250px;
+  }
+
+  /* --- Contact Section --- */
+  #contact {
+    height: auto;
+    min-height: 100vh;
+  }
+}
 
 
+/* ============================================
+   MOBILE BREAKPOINT (max-width: 768px)
+   ============================================ */
+@media (max-width: 768px) {
+  /* --- Navigation --- */
+  .hamburger {
+    display: flex;
+  }
+
+  nav ul {
+    display: none;
+  }
+
+  nav {
+    justify-content: space-between;
+    padding: 0 15px;
+  }
+
+  .Btn-1 {
+    width: 42px;
+    height: 42px;
+  }
+
+  .tooltip {
+    display: none;
+  }
+
+  /* --- Home Section --- */
+  #home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding-top: 60px;
+  }
+
+  .typing {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    padding: 0 20px;
+    margin-top: 8vh;
+    text-align: center;
+  }
+
+  #animation {
+    margin-left: 0;
+    justify-content: center;
+  }
+
+  #animation h3 {
+    font-size: 24px;
+  }
+
+  .hand {
+    width: 60px;
+  }
+
+  #shivam {
+    font-size: 32px;
+  }
+
+  #shiv {
+    font-size: 18px;
+  }
+
+  #home h3 {
+    font-size: 20px;
+  }
+
+  #shivam-img {
+    margin-left: 0;
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  #profile-pic {
+    width: 220px;
+    height: auto;
+    margin-top: 20px;
+  }
+
+  #media svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  #move {
+    font-size: 12px;
+  }
+
+  /* --- About Section --- */
+  #about {
+    height: auto;
+    min-height: 100vh;
+    padding: 40px 0;
+  }
+
+  #left-about {
+    padding: 20px;
+  }
+
+  #left-about h3 {
+    font-size: 22px;
+    margin-bottom: 4vh;
+  }
+
+  #left-about h1 {
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 0 15px;
+  }
+
+  /* --- Skills Section --- */
+  #skills {
+    padding: 40px 0;
+  }
+
+  #skills h1 {
+    font-size: 28px;
+  }
+
+  .main-section h2 {
+    font-size: 16px;
+    padding: 8px 16px;
+  }
+
+  .skills {
+    padding: 0 15px;
+    margin-top: 4vh;
+    gap: 10px;
+  }
+
+  .skill-h1 {
+    margin-bottom: 0;
+  }
+
+  /* --- Projects Section --- */
+  #projects {
+    min-height: auto;
+    padding: 20px 0;
+  }
+
+  #project-main {
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+  }
+
+  #left-container {
+    width: 95vw;
+    margin-left: 0;
+    padding: 15px;
+  }
+
+  #left-container h2 {
+    font-size: 24px;
+  }
+
+  .project-list {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .project-card {
+    height: auto;
+    min-height: 220px;
+  }
+
+  .project-image img {
+    height: 150px;
+  }
+
+  .project-content h3 {
+    font-size: 16px;
+  }
+
+  .project-content p {
+    font-size: 13px;
+    max-height: none;
+    overflow: visible;
+  }
+
+  #right-project {
+    display: none;
+  }
+
+  /* --- Contact Section --- */
+  #contact {
+    height: auto;
+    min-height: 80vh;
+    padding: 20px 10px;
+  }
+
+  .visme_d {
+    min-height: 400px !important;
+  }
+
+  /* --- Footer --- */
+  footer {
+    padding: 15px 10px;
+    font-size: 14px;
+  }
+}
+
+
+/* ============================================
+   SMALL MOBILE BREAKPOINT (max-width: 480px)
+   ============================================ */
+@media (max-width: 480px) {
+  /* --- Navigation --- */
+  header {
+    padding: 6px 0;
+  }
+
+  nav {
+    padding: 0 10px;
+  }
+
+  .Btn-1 {
+    width: 38px;
+    height: 38px;
+  }
+
+  .svgIcon {
+    height: 0.8em;
+  }
+
+  /* --- Home Section --- */
+  .typing {
+    margin-top: 6vh;
+    padding: 0 10px;
+  }
+
+  #animation h3 {
+    font-size: 20px;
+  }
+
+  .hand {
+    width: 45px;
+  }
+
+  #shivam {
+    font-size: 26px;
+  }
+
+  #shiv {
+    font-size: 15px;
+  }
+
+  #home h3 {
+    font-size: 18px;
+  }
+
+  #profile-pic {
+    width: 180px;
+  }
+
+  #media svg {
+    width: 32px;
+    height: 32px;
+  }
+
+  #media a {
+    margin: 0 4px;
+  }
+
+  #move {
+    font-size: 10px;
+  }
+
+  /* --- About Section --- */
+  #left-about h3 {
+    font-size: 18px;
+    margin-bottom: 3vh;
+  }
+
+  #left-about h1 {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+
+  /* --- Skills Section --- */
+  #skills h1 {
+    font-size: 24px;
+  }
+
+  .main-section h2 {
+    font-size: 14px;
+    padding: 6px 14px;
+  }
+
+  .skills {
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  /* --- Projects Section --- */
+  #left-container {
+    width: 98vw;
+    padding: 10px;
+  }
+
+  #left-container h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+
+  .project-card {
+    min-height: 200px;
+  }
+
+  .project-image img {
+    height: 130px;
+  }
+
+  .project-content {
+    padding: 8px;
+  }
+
+  .project-content h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+  }
+
+  .project-content p {
+    font-size: 12px;
+  }
+
+  .project-content a {
+    font-size: 13px;
+    padding: 5px 10px;
+  }
+
+  /* --- Contact Section --- */
+  #contact {
+    min-height: 60vh;
+    padding: 10px 5px;
+  }
+
+  .visme_d {
+    min-height: 350px !important;
+  }
+
+  /* --- Footer --- */
+  footer {
+    font-size: 12px;
+    padding: 10px 5px;
+  }
+
+  footer p {
+    font-size: 12px;
+  }
+}
 
