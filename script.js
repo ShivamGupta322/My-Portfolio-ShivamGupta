@@ -385,93 +385,126 @@ window.addEventListener('scroll', function() {
   const navUl = document.querySelector('nav ul');
   const navLinks = document.querySelectorAll('nav ul li a');
   const btn = document.querySelector('.Btn-1');
+  const isMobile = window.innerWidth <= 1024;
   
-  if (window.scrollY > 50) { // Adjust the scroll threshold as needed
-      // Shrink the header, remove shadow and border-radius, and move to the left
-      gsap.to(header, { 
+  if (window.scrollY > 50) {
+      if (isMobile) {
+        // On mobile/tablet: just make header transparent, skip sidebar animation
+        gsap.to(header, { 
           duration: 0.5, 
           padding: '5px 0', 
-          scale: 0.9,
-          background: "rgba(24, 2, 2, 0)", // Set background color when scrolled
-          boxShadow: 'none', // Remove shadow on scroll
-          borderRadius: '0px', // Remove border-radius on scroll
-          border: 'none', // Remove border
-          color:"black",
-          
-      });
-      
-      // Animate the nav list to move to the left and change to column
-      gsap.to(navUl, {
-          duration: 0.5,
-          x: '-7vw',
-          display: 'flex',
-          flexDirection: 'column',
-          position: 'fixed',
-          top: '30vh',
-          left: '10px',
-          gap: '3vh',
-          color:"black",
-          // background: "rgba(24, 2, 2, 0.8)", // Set background color when scrolled
-          borderRadius: '10px', // Add border-radius to nav
-
-         background: "rgba( 24, 2, 2, 0.25 )",
-         bixShadow:"0 8px 32px 0 rgba( 31, 38, 135, 0.37 )",
-         backdropFilter:"backdrop-filter: blur( 0 )",
+          background: "rgba(24, 2, 2, 0.6)",
+          boxShadow: '0 4px 16px 0 rgba(31, 38, 135, 0.2)',
+          borderRadius: '0px',
+        });
+      } else {
+        // Desktop: full sidebar animation
+        gsap.to(header, { 
+            duration: 0.5, 
+            padding: '5px 0', 
+            scale: 0.9,
+            background: "rgba(24, 2, 2, 0)",
+            boxShadow: 'none',
+            borderRadius: '0px',
+            border: 'none',
+            color:"black",
+        });
         
-
+        gsap.to(navUl, {
+            duration: 0.5,
+            x: '-7vw',
+            display: 'flex',
+            flexDirection: 'column',
+            position: 'fixed',
+            top: '30vh',
+            left: '10px',
+            gap: '3vh',
+            color:"black",
+            borderRadius: '10px',
+           background: "rgba( 24, 2, 2, 0.25 )",
+           bixShadow:"0 8px 32px 0 rgba( 31, 38, 135, 0.37 )",
+           backdropFilter:"backdrop-filter: blur( 0 )",
+        });
         
-
-
-
-      });
-      
-      // Animate the links to move with the nav
-      gsap.to(navLinks, {
-          duration: 0.5,
-          color: '#fff', // Change link color on scroll
-          background: "transparent", // Clear any background on the links
-      });
-      
-      // Move the button as well
-      gsap.to(btn, {
-          duration: 0.5,
-          x: '-52vw',
-          y: '18vh',
-          opacity: 0.8,
-      });
+        gsap.to(navLinks, {
+            duration: 0.5,
+            color: '#fff',
+            background: "transparent",
+        });
+        
+        gsap.to(btn, {
+            duration: 0.5,
+            x: '-52vw',
+            y: '18vh',
+            opacity: 0.8,
+        });
+      }
   } else {
-      // Reset header, nav, and links when scroll position is back to top
+      // Reset everything
       gsap.to(header, { 
           duration: 0.5, 
           padding: '10px 0', 
           scale: 1,
-          background: "rgba(24, 2, 2, 0.25)", // Reset background color
-          boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.37)', // Restore box shadow
-          borderRadius: '10px', // Restore border-radius
+          background: "rgba(24, 2, 2, 0.25)",
+          boxShadow: '0 8px 32px 0 rgba(31, 38, 135, 0.37)',
+          borderRadius: '10px',
       });
       
-      // Reset nav list position and layout
-      gsap.to(navUl, { 
-          duration: 0.5, 
-          x: '0vw', 
-          flexDirection: 'row', 
-          position: 'static',
-          background: "transparent", // Reset background color for nav
-      });
-      
-      // Reset link styles
-      gsap.to(navLinks, {
-          duration: 0.5,
-          color: '#e1e1e1', // Reset link color
-          background: "none", // Reset background for links
-      });
-      
-      // Reset the button position
-      gsap.to(btn, {
-          duration: 0.5,
-          x: '0vw',
-          y: '0vh',
-          opacity: 1,
-      });
+      if (!isMobile) {
+        gsap.to(navUl, { 
+            duration: 0.5, 
+            x: '0vw', 
+            flexDirection: 'row', 
+            position: 'static',
+            background: "transparent",
+        });
+        
+        gsap.to(navLinks, {
+            duration: 0.5,
+            color: '#e1e1e1',
+            background: "none",
+        });
+        
+        gsap.to(btn, {
+            duration: 0.5,
+            x: '0vw',
+            y: '0vh',
+            opacity: 1,
+        });
+      }
+  }
+});
+
+
+// ============================================
+// HAMBURGER MENU TOGGLE
+// ============================================
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.querySelector('nav ul');
+
+hamburger.addEventListener('click', function() {
+  hamburger.classList.toggle('active');
+  navMenu.classList.toggle('nav-active');
+  // Prevent body scroll when menu is open
+  document.body.style.overflow = navMenu.classList.contains('nav-active') ? 'hidden' : '';
+});
+
+// Close mobile menu when a nav link is clicked
+document.querySelectorAll('nav ul li a').forEach(link => {
+  link.addEventListener('click', function() {
+    if (navMenu.classList.contains('nav-active')) {
+      hamburger.classList.remove('active');
+      navMenu.classList.remove('nav-active');
+      document.body.style.overflow = '';
+    }
+  });
+});
+
+// Close menu on window resize (in case user resizes past breakpoint)
+window.addEventListener('resize', function() {
+  if (window.innerWidth > 1024) {
+    hamburger.classList.remove('active');
+    navMenu.classList.remove('nav-active');
+    document.body.style.overflow = '';
   }
 });
